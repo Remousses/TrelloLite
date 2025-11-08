@@ -1,0 +1,40 @@
+TaskFlow est une plateforme de gestion de projets et de tâches (type Trello / Asana simplifié) où les utilisateurs peuvent :
+    ☐ Créer des projets et y inviter des membres
+    ☐ Créer des tâches avec statut, priorité, deadline
+    ☐ Ajouter des commentaires et des pièces jointes
+    ☐ Suivre les activités et notifications
+    ☐ Indiquer qu'un utilisateur modifie un projet (depuis x minutes) et passez les autres users sur projet en readonly.
+    ☐ Temps réel pour chaque action ?
+    ☐ Voir les stats globales (productivité, avancement)
+
+Stack backend à utiliser : 
+    ☐ Java 25
+    ☐ Spring Boot 3.5
+    ☐ Virtual Threads
+    ☐ WebSocket
+    ☐ JPA/Hibernate 6
+    ☐ Validation Jakarta
+    ☐ Lombok/Records
+    ☐ Spring Security 6
+    ☐ OAuth2 / OIDC avec Keycloak
+
+Stack frontend :
+    ☐ Angular 19
+    ☐ Signals
+    
+Authentification & Autorisation :
+    ☐ Auth via Keycloak (OpenID Connect)
+    ☐ Rôles : USER, ADMIN
+    ☐ Front : login + refresh token automatique
+    ☐ Backend : endpoints sécurisés avec @PreAuthorize
+
+CRUD + Relations :
+    ☐ Entités : User, Project, Task, Comment, Notification
+    ☐ User ↔ Project (Many-to-Many)
+    ☐ Project ↔ Task (One-to-Many)
+    ☐ Task ↔ Comment (One-to-Many)
+
+Observabilité :
+    ☐ /actuator/prometheus → métriques
+    ☐ Traces distribuées avec OpenTelemetry
+    ☐ Dashboard Grafana

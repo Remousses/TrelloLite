@@ -1,0 +1,50 @@
+services:
+  sqlserver:
+    build: ./db/
+    container_name: sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Trello_Lite@"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserverdata:/var/opt/mssql
+      - ./db/init.sql:/init.sql
+    command: >
+      /bin/bash -c "
+      /opt/mssql/bin/sqlservr & 
+      sleep 10 && 
+      /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P 'Trello_Lite@' -i /init.sql || echo 'Database already exists' &&
+      wait"
+
+  cloudbeaver:
+      image: dbeaver/cloudbeaver:25.2.4
+      container_name: cloudbeaver
+      ports:
+        - "8082:8978"
+      volumes:
+        - cloudbeaverdata:/opt/cloudbeaver/workspace
+      environment:
+        - CB_SECURITY_ADMIN_USER=cbadmin
+        - CB_SECURITY_ADMIN_PASSWORD=Trello_Lite1
+      depends_on:
+        - sqlserver
+  
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4
+    environment:
+      KC_HOSTNAME: localhost
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    command: ["start-dev"]
+    ports: 
+    - "8081:8080"
+  
+volumes:
+  sqlserverdata:
+  cloudbeaverdata:
+
+networks: 
+  default:
+    name: trello_lite_app_network
+    external: true
