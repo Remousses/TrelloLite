@@ -14,13 +14,16 @@ public class SecurityConfiguration {
         http
                 .authorizeHttpRequests(auth -> auth
                         // Authorize Swagger without auth
-                        .requestMatchers(
-                                "/v3/api-docs/**",
-                                "/swagger-ui/**",
-                                "/swagger-ui.html"
-                        ).permitAll()
+                        .requestMatchers("/actuator/health", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         //All other endpoints are secure
                         .anyRequest().authenticated()
+                )
+                .oauth2ResourceServer(oauth2 ->
+                        oauth2
+                                .jwt(jwt -> {
+                                    // Optionnel : configurer le validateur ou claim converter
+                                    // jwt.jwtAuthenticationConverter(customConverter());
+                                })
                 )
                 .formLogin(Customizer.withDefaults())
                 .httpBasic(Customizer.withDefaults())

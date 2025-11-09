@@ -2,6 +2,10 @@ server:
   port: 8080
   servlet.context-path: /api/v1/trello-lite-app
 
+keycloak:
+  url: http://localhost:8081
+  realm: trello-lite
+
 spring:
   application.name: trello_lite
   datasource:
@@ -15,3 +19,19 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.SQLServerDialect
         format_sql: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://localhost:8081/realms/trello-lite/protocol/openid-connect/certs
+      client:
+        registration:
+          keycloak-admin:
+            client-id: trello-lite-admin
+            client-secret: 0y49hygziMPutsASVEL7e8iMwkSyr697
+            authorization-grant-type: client_credentials
+            scope: openid
+            provider: keycloak
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8081/realms/trello-lite
