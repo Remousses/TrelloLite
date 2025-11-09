@@ -1,0 +1,7 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="comment-form">
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Ajouter un commentaire</mat-label>
+    <input matInput formControlName="content" placeholder="Votre message...">
+  </mat-form-field>
+  <button mat-stroked-button color="primary" type="submit">Envoyer</button>
+</form>

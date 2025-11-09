@@ -1,7 +1,7 @@
 TaskFlow est une plateforme de gestion de projets et de tâches (type Trello / Asana simplifié) où les utilisateurs peuvent :
     ☐ Créer des projets et y inviter des membres
-    ☐ Créer des tâches avec statut, priorité, deadline
-    ☐ Ajouter des commentaires et des pièces jointes
+    ☐ Créer des tâches avec statut
+    ☐ Ajouter des commentaires
     ☐ Suivre les activités et notifications
     ☐ Indiquer qu'un utilisateur modifie un projet (depuis x minutes) et passez les autres users sur projet en readonly.
     ☐ Temps réel pour chaque action ?

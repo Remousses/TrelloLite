@@ -1,0 +1,7 @@
+<div class="comments">
+  <h4>Commentaires</h4>
+  <div *ngFor="let comment of comments" class="comment">
+    <strong>{{ comment.authorId }}</strong> : {{ comment.content }}
+  </div>
+  <app-comment-form [taskId]="taskId"></app-comment-form>
+</div>

@@ -1,0 +1,13 @@
+<mat-card>
+  <h2>Liste des projets</h2>
+  <mat-list>
+    <mat-list-item *ngFor="let project of projects">
+      <div class="w-full flex justify-between items-center">
+        <span>{{ project.name }}</span>
+        <button mat-stroked-button color="accent" (click)="selectProject(project)">
+          Ouvrir
+        </button>
+      </div>
+    </mat-list-item>
+  </mat-list>
+</mat-card>

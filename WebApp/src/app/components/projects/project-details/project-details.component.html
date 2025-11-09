@@ -1,0 +1,19 @@
+<mat-card>
+  <h2>{{ project?.name }}</h2>
+  <p>{{ project?.description }}</p>
+
+  <section>
+    <h3>Membres</h3>
+    <ul>
+      <li *ngFor="let member of project?.members">{{ member.username }}</li>
+    </ul>
+
+    <mat-form-field>
+      <mat-label>Email du membre à inviter</mat-label>
+      <input matInput [(ngModel)]="inviteEmail">
+    </mat-form-field>
+    <button mat-raised-button color="primary" (click)="inviteMember()">Inviter</button>
+  </section>
+
+  <app-task-list [projectId]="project?.id!"></app-task-list>
+</mat-card>
