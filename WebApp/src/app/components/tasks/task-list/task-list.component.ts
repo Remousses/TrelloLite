@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, inject, Input, OnInit } from '@angular/core';
 import { TaskService } from '../../../services/task.service';
 import { Task } from '../../../models/task.model';
 import { CommonModule } from '@angular/common';
@@ -14,10 +14,12 @@ import { StatusFilterPipe } from '../../../pipes/status-filter.pipe';
   styleUrls: ['./task-list.component.scss']
 })
 export class TaskListComponent implements OnInit {
+  private readonly taskService = inject(TaskService);
+
   @Input() projectId!: number;
   tasks: Task[] = [];
 
-  constructor(private readonly taskService: TaskService) {}
+  constructor() {}
 
   ngOnInit(): void {
     if (this.projectId) this.loadTasks();

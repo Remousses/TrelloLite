@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { ProjectService } from '../../../services/project.service';
@@ -16,13 +16,13 @@ import { FormsModule } from '@angular/forms';
   styleUrls: ['./project-details.component.scss']
 })
 export class ProjectDetailsComponent implements OnInit {
+  private readonly route = inject(ActivatedRoute);
+  private readonly projectService = inject(ProjectService);
+
   project?: Project;
   inviteEmail: string = '';
 
-  constructor(
-    private readonly route: ActivatedRoute,
-    private readonly projectService: ProjectService
-  ) {}
+  constructor() {}
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));

@@ -1,13 +1,14 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Project } from '../models/project.model';
 
 @Injectable({ providedIn: 'root' })
 export class ProjectService {
+  private readonly http = inject(HttpClient);
   private readonly baseUrl = 'http://localhost:8080/api/v1/trello-lite-app/projects';
 
-  constructor(private readonly http: HttpClient) {}
+  constructor() {}
 
   getAll(): Observable<Project[]> {
     return this.http.get<Project[]>(this.baseUrl);

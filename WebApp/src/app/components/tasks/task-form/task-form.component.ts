@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TaskService } from '../../../services/task.service';
 import { MatCardModule } from '@angular/material/card';
@@ -14,10 +14,13 @@ import { MatSelectModule } from '@angular/material/select';
   styleUrls: ['./task-form.component.scss']
 })
 export class TaskFormComponent {
+  private readonly fb = inject(FormBuilder);
+  private readonly taskService = inject(TaskService);
+
   @Input() projectId!: number;
   form: FormGroup;
 
-  constructor(private readonly fb: FormBuilder, private readonly taskService: TaskService) {
+  constructor() {
     this.form = this.fb.group({
       title: ['', Validators.required],
       description: [''],

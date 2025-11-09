@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ProjectService } from '../../../services/project.service';
 import { MatCardModule } from '@angular/material/card';
@@ -11,9 +11,12 @@ import { MatFormFieldModule } from '@angular/material/form-field';
   templateUrl: './project-form.component.html'
 })
 export class ProjectFormComponent {
+  private readonly fb = inject(FormBuilder);
+  private readonly projectService = inject(ProjectService);
+
   form: FormGroup;
 
-  constructor(private fb: FormBuilder, private projectService: ProjectService) {
+  constructor() {
     this.form = this.fb.group({
       name: ['', Validators.required],
       description: ['']

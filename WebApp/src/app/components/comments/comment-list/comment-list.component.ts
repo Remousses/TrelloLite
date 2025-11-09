@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, inject, Input, OnInit } from '@angular/core';
 import { CommentService } from '../../../services/comment.service';
 import { Comment } from '../../../models/comment.model';
 import { CommonModule } from '@angular/common';
@@ -11,10 +11,12 @@ import { CommentFormComponent } from "../comment-form/comment-form.component";
   styleUrls: ['./comment-list.component.scss']
 })
 export class CommentListComponent implements OnInit {
+  private readonly commentService = inject(CommentService);
+
   @Input() taskId!: number;
   comments: Comment[] = [];
 
-  constructor(private readonly commentService: CommentService) {}
+  constructor() {}
 
   ngOnInit(): void {
     if (this.taskId) this.loadComments();

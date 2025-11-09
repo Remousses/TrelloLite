@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { ProjectService } from '../../../services/project.service';
@@ -13,9 +13,12 @@ import { MatListModule } from '@angular/material/list';
   styleUrls: ['./project-list.component.scss']
 })
 export class ProjectListComponent implements OnInit {
+  private readonly router = inject(Router);
+  private readonly projectService = inject(ProjectService);
+
   projects: Project[] = [];
 
-  constructor(private readonly projectService: ProjectService, private readonly router: Router) {}
+  constructor() {}
 
   ngOnInit(): void {
     this.loadProjects();

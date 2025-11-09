@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommentService } from '../../../services/comment.service';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -10,10 +10,13 @@ import { MatFormFieldModule } from '@angular/material/form-field';
   styleUrls: ['./comment-form.component.scss']
 })
 export class CommentFormComponent {
+  private readonly fb = inject(FormBuilder);
+  private readonly commentService = inject(CommentService);
+
   @Input() taskId!: number;
   form: FormGroup;
 
-  constructor(private readonly fb: FormBuilder, private readonly commentService: CommentService) {
+  constructor() {
     this.form = this.fb.group({
       content: ['', Validators.required]
     });
