@@ -24,7 +24,8 @@ public class SecurityConfiguration {
                 )
                 .formLogin(Customizer.withDefaults())
                 .httpBasic(Customizer.withDefaults())
-                .csrf(Customizer.withDefaults());
+                .csrf(Customizer.withDefaults())
+                .cors(Customizer.withDefaults());
         return http.build();
     }
 }

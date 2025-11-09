@@ -3,7 +3,6 @@ package com.remousses.trello_lite.controller;
 import com.remousses.trello_lite.model.entity.Project;
 import com.remousses.trello_lite.service.ProjectService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -17,7 +16,6 @@ import java.util.List;
 @RestController
 @RequestMapping("/projects")
 @RequiredArgsConstructor
-@CrossOrigin
 public class ProjectController {
     private final ProjectService projectService;
 
