@@ -8,18 +8,19 @@ TaskFlow est une plateforme de gestion de projets et de tâches (type Trello / A
     ☐ Voir les stats globales (productivité, avancement)
 
 Stack backend à utiliser : 
-    ☐ Java 25
-    ☐ Spring Boot 3.5
+    ✔ Java 25 @done(25-11-09 00:35)
+    ✔ Spring Boot 3.5 @done(25-11-09 00:35)
     ☐ Virtual Threads
     ☐ WebSocket
-    ☐ JPA/Hibernate 6
+    ✔ JPA/Hibernate 6 @done(25-11-09 00:35)
     ☐ Validation Jakarta
-    ☐ Lombok/Records
+    ✔ Lombok @done(25-11-09 00:35)
+    ☐ Records
     ☐ Spring Security 6
     ☐ OAuth2 / OIDC avec Keycloak
 
 Stack frontend :
-    ☐ Angular 19
+    ✔ Angular 19 @done(25-11-09 00:35)
     ☐ Signals
     
 Authentification & Autorisation :
@@ -29,10 +30,10 @@ Authentification & Autorisation :
     ☐ Backend : endpoints sécurisés avec @PreAuthorize
 
 CRUD + Relations :
-    ☐ Entités : User, Project, Task, Comment, Notification
-    ☐ User ↔ Project (Many-to-Many)
-    ☐ Project ↔ Task (One-to-Many)
-    ☐ Task ↔ Comment (One-to-Many)
+    ✔ Entités : User, Project, Task, Comment, Notification @done(25-11-09 00:36)
+    ✔ User ↔ Project (Many-to-Many) @done(25-11-09 00:36)
+    ✔ Project ↔ Task (One-to-Many) @done(25-11-09 00:36)
+    ✔ Task ↔ Comment (One-to-Many) @done(25-11-09 00:36)
 
 Observabilité :
     ☐ /actuator/prometheus → métriques
