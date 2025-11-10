@@ -13,7 +13,7 @@ export class AuthService {
   private configure() {
     this.oauthService.configure(authConfig as AuthConfig);
     this.oauthService.loadDiscoveryDocumentAndTryLogin().then(() => {
-      if (!this.oauthService.hasValidAccessToken()) {
+      if (!this.isLoggedIn) {
         // optionally start silent refresh or redirect to login
       }
     });
@@ -26,10 +26,6 @@ export class AuthService {
 
   logout() {
     this.oauthService.logOut();
-  }
-
-  getAccessToken(): string | null {
-    return this.oauthService.getAccessToken();
   }
 
   get isLoggedIn(): boolean {

@@ -23,7 +23,7 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          jwk-set-uri: http://localhost:8081/realms/trello-lite/protocol/openid-connect/certs
+          issuer-uri: http://localhost:8081/realms/trello-lite
       client:
         registration:
           keycloak-admin:
