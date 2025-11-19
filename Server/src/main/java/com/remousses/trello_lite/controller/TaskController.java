@@ -1,5 +1,6 @@
 package com.remousses.trello_lite.controller;
 
+import com.remousses.trello_lite.model.dto.TaskDto;
 import com.remousses.trello_lite.model.entity.Task;
 import com.remousses.trello_lite.service.TaskService;
 import lombok.RequiredArgsConstructor;
@@ -11,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/tasks")
@@ -20,22 +21,22 @@ public class TaskController {
     private final TaskService taskService;
 
     @GetMapping
-    public List<Task> getAll() {
+    public Set<TaskDto> getAll() {
         return taskService.getAll();
     }
 
     @GetMapping("/project/{projectId}")
-    public List<Task> getByProject(@PathVariable Long projectId) {
+    public Set<TaskDto> getByProject(@PathVariable Long projectId) {
         return taskService.getByProject(projectId);
     }
 
     @PostMapping
-    public Task create(@RequestBody Task task) {
+    public TaskDto create(@RequestBody Task task) {
         return taskService.save(task);
     }
 
     @GetMapping("/{id}")
-    public Task getById(@PathVariable Long id) {
+    public TaskDto getById(@PathVariable Long id) {
         return taskService.getById(id).orElseThrow();
     }
 

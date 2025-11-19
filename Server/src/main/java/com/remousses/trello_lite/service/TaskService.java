@@ -1,32 +1,36 @@
 package com.remousses.trello_lite.service;
 
+import com.remousses.trello_lite.component.ModelMapperCustomize;
+import com.remousses.trello_lite.model.dto.TaskDto;
 import com.remousses.trello_lite.model.entity.Task;
 import com.remousses.trello_lite.repository.TaskRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import java.util.HashSet;
 import java.util.Optional;
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
 public class TaskService {
     private final TaskRepository taskRepository;
+    private final ModelMapperCustomize modelMapper;
 
-    public List<Task> getAll() {
-        return taskRepository.findAll();
+    public Set<TaskDto> getAll() {
+        return modelMapper.map(new HashSet<>(taskRepository.findAll()), TaskDto.class);
     }
 
-    public List<Task> getByProject(Long projectId) {
-        return taskRepository.findByProjectId(projectId);
+    public Set<TaskDto> getByProject(Long projectId) {
+        return modelMapper.map(new HashSet<>(taskRepository.findByProjectId(projectId)), TaskDto.class);
     }
 
-    public Optional<Task> getById(Long id) {
-        return taskRepository.findById(id);
+    public Optional<TaskDto> getById(Long id) {
+        return taskRepository.findById(id).map(task -> modelMapper.map(task, TaskDto.class));
     }
 
-    public Task save(Task task) {
-        return taskRepository.save(task);
+    public TaskDto save(Task task) {
+        return modelMapper.map(taskRepository.save(task), TaskDto.class);
     }
 
     public void delete(Long id) {

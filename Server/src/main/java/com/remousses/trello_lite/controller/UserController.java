@@ -1,5 +1,6 @@
 package com.remousses.trello_lite.controller;
 
+import com.remousses.trello_lite.model.dto.UserDto;
 import com.remousses.trello_lite.model.entity.User;
 import com.remousses.trello_lite.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -11,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/users")
@@ -20,17 +21,17 @@ public class UserController {
     private final UserService userService;
 
     @GetMapping
-    public List<User> getAll() {
+    public Set<UserDto> getAll() {
         return userService.getAll();
     }
 
     @PostMapping
-    public User create(@RequestBody User user) {
+    public UserDto create(@RequestBody User user) {
         return userService.save(user);
     }
 
     @GetMapping("/{id}")
-    public User getById(@PathVariable Long id) {
+    public UserDto getById(@PathVariable Long id) {
         return userService.getById(id).orElseThrow();
     }
 

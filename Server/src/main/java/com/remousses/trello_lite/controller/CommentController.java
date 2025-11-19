@@ -1,5 +1,6 @@
 package com.remousses.trello_lite.controller;
 
+import com.remousses.trello_lite.model.dto.CommentDto;
 import com.remousses.trello_lite.model.entity.Comment;
 import com.remousses.trello_lite.service.CommentService;
 import lombok.RequiredArgsConstructor;
@@ -19,12 +20,12 @@ public class CommentController {
     private final CommentService commentService;
 
     @GetMapping("/task/{taskId}")
-    public List<Comment> getByTask(@PathVariable Long taskId) {
+    public List<CommentDto> getByTask(@PathVariable Long taskId) {
         return commentService.getByTask(taskId);
     }
 
     @PostMapping
-    public Comment create(@RequestBody Comment comment) {
+    public CommentDto create(@RequestBody Comment comment) {
         return commentService.save(comment);
     }
 }

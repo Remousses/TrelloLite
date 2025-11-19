@@ -6,7 +6,6 @@ CREATE TABLE users (
     id INT IDENTITY(1,1) PRIMARY KEY,
     name NVARCHAR(100) NOT NULL,
     email NVARCHAR(150) NOT NULL UNIQUE,
-    password_hash NVARCHAR(MAX) NOT NULL,
     role NVARCHAR(50) DEFAULT 'member',
     created_at DATETIME2 DEFAULT GETDATE()
 );
@@ -70,10 +69,10 @@ CREATE TABLE activity_logs (
     CONSTRAINT fk_logs_user FOREIGN KEY (user_id) REFERENCES users(id)
 );
 
-INSERT INTO users (name, email, password_hash, role) VALUES
-('Alice Dupont', 'alice@taskflow.io', 'hashed_pw_1', 'admin'),
-('Bruno Martin', 'bruno@taskflow.io', 'hashed_pw_2', 'member'),
-('Claire Leroy', 'claire@taskflow.io', 'hashed_pw_3', 'member');
+INSERT INTO users (name, email, role) VALUES
+('Alice Dupont', 'alice@taskflow.io', 'admin'),
+('Bruno Martin', 'bruno@taskflow.io', 'member'),
+('Claire Leroy', 'claire@taskflow.io', 'member');
 
 INSERT INTO projects (name, description, status, created_by) VALUES
 ('Refonte API', 'Réécriture complète de l’API REST en Node.js', 'active', 1),

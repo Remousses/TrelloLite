@@ -34,16 +34,12 @@ public class User {
     @Column(unique = true, nullable = false)
     private String email;
 
-    @Column(name = "password_hash", nullable = false)
-    private String passwordHash;
-
     private String role;
 
     @CreatedDate
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
-    // Relations
     @OneToMany(mappedBy = "createdBy", fetch = FetchType.LAZY)
     private Set<Project> createdProjects;
 

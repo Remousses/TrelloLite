@@ -1,5 +1,10 @@
+import { Project } from "./project.model";
+
 export interface User {
   id?: number;
-  username: string;
+  name: string;
   email: string;
+  role: string;
+  createAt: string;
+  createdProjects?: Project;
 }
